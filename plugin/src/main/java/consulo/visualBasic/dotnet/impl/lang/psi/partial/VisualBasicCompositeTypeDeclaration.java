@@ -16,6 +16,10 @@
 
 package consulo.visualBasic.dotnet.impl.lang.psi.partial;
 
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
 import consulo.annotation.access.RequiredReadAction;
 import consulo.annotation.access.RequiredWriteAction;
 import consulo.dotnet.psi.DotNetGenericParameter;
@@ -102,13 +106,13 @@ public class VisualBasicCompositeTypeDeclaration extends LightElement implements
     }
 
     @Override
-    public boolean canNavigate() {
-        return true;
+    public NavigateOptions calcNavigateOptions() {
+        return NavigateOptions.SOURCE;
     }
 
     @Override
-    public void navigate(boolean requestFocus) {
-        ((Navigatable) first()).navigate(requestFocus);
+    public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+        return ((Navigatable) first()).navigateAsync();
     }
 
     @Override
